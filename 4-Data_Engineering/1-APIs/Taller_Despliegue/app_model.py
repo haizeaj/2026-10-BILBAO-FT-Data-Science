@@ -31,9 +31,9 @@ def predict(): # Ligado al endpoint '/api/v1/predict', con el método GET
     print(tv,radio,newspaper)
     print(type(tv))
 
-    if tv is None or radio is None or newspaper is None:
+    if tv is None or radio is None or newspaper is None: #si alguno de los tres argumentos es None, devolver un mensaje de error
         return "Args empty, the data are not enough to predict"
-    else:
+    else: # si cualquiera falla cae en else y convierte en float, si no puede convertir a float, devuelve un mensaje de error
         prediction = model.predict([[float(tv),float(radio),float(newspaper)]])
     
     return jsonify({'predictions': prediction[0]})
@@ -53,7 +53,7 @@ def retrain(): # Rutarlo al endpoint '/api/v1/retrain/', metodo GET
         rmse = np.sqrt(mean_squared_error(y_test, model.predict(X_test)))
         mape = mean_absolute_percentage_error(y_test, model.predict(X_test))
         model.fit(data.drop(columns=['sales']), data['sales'])
-        pickle.dump(model, open('ad_model.pkl', 'wb'))
+        pickle.dump(model, open('ad_model.pkl', 'wb')) # Guardar el modelo reentrenado
 
         return f"Model retrained. New evaluation metric RMSE: {str(rmse)}, MAPE: {str(mape)}"
     else:
